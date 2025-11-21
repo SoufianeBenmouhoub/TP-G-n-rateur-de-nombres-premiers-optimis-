@@ -1,0 +1,91 @@
+Résumé
+Ce qui a été implémenté
+
+1. Installation et configuration
+TanStack Query installé et configuré
+TanStack Router configuré avec plugin Vite
+QueryClient configuré dans main.jsx
+
+
+2. API simulée avec validation Zod
+src/api/fetchApi.js : fonction fetchNumberAlea() conforme aux spécifications
+Validation Zod intégrée (nombre entre 1 et 50)
+Délai de 500ms simulé
+
+3. Store Zustand
+src/stores/usePrimeStore.js :
+Cache pour éviter les recalculs
+Stockage du nombre actuel
+Gestion du mode d'affichage (normal/compact)
+Fonction checkPrime() avec cache
+
+
+4. Hook TanStack Query
+src/hooks/usePrimeAlea.jsx : hook dédié pour consommer l'API
+Séparation des responsabilités (asynchrone isolé)
+
+
+5. Routes
+src/routes/__root.jsx : layout avec navigation
+src/routes/index.jsx : page d'accueil avec présentation
+src/routes/primes.jsx : route vers la page des nombres premiers
+
+
+6. Pages
+Page d'accueil (/) : présentation du projet
+Page /primes :
+Génération aléatoire via TanStack Query
+Formulaire avec validation Zod
+Affichage des résultats
+Toggle mode normal/compact
+
+
+7. Composants
+src/components/Prime.jsx : affichage des nombres premiers avec deux modes
+
+
+8. Optimisations
+useMemo utilisé dans PrimesPage.jsx pour optimiser la vérification du nombre de l'API
+Cache Zustand pour éviter les recalculs
+Architecture respectée
+Métier → Zustand (store, logique, cache)Asynchrone → TanStack Query (API, chargement, erreurs)Validation → Zod (schémas, validation stricte)Optimisation → useMemo (recalculs optimisés)
+
+
+Comment tester
+Démarrer le serveur :
+   npm run dev
+Naviguer :
+/ : page d'accueil
+/primes : page principale avec générateur et formulaire
+Fonctionnalités à tester :
+Cliquer sur "Générer un nombre" pour obtenir un nombre aléatoire
+Entrer un nombre entre 1 et 50 dans le formulaire
+Tester avec un nombre hors limites (ex: 100) pour voir la validation Zod
+Changer le mode d'affichage (normal/compact)
+Vérifier que le cache fonctionne (regénérer le même nombre plusieurs fois)
+Points importants
+Séparation des responsabilités :
+Zustand : logique métier uniquement (pas de fetch)
+TanStack Query : appels asynchrones uniquement
+Zod : validation des données
+Cache :
+Les nombres déjà vérifiés sont mis en cache
+Évite les recalculs inutiles
+Validation :
+API : validation automatique avec Zod
+Formulaire : validation avec Zod et messages d'erreur
+Optimisation :
+useMemo pour éviter les recalculs du nombre de l'API
+Cache Zustand pour les vérifications de nombres premiers
+Fichiers créés/modifiés
+src/api/fetchApi.js — API simulée
+src/schemas/numberSchema.jsx — Schéma Zod
+src/hooks/usePrimeAlea.jsx — Hook TanStack Query
+src/stores/usePrimeStore.js — Store Zustand
+src/routes/__root.jsx — Layout principal
+src/routes/index.jsx — Page d'accueil
+src/routes/primes.jsx — Route primes
+src/pages/PrimesPage.jsx — Page principale
+src/components/Prime.jsx — Composant d'affichage
+src/main.jsx — Configuration Router + Query
+vite.config.js — Plugin TanStack Router
